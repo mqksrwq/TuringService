@@ -39,6 +39,7 @@ func (s *server) handleModelsGet() http.HandlerFunc {
 
 		if err := json.NewEncoder(w).Encode(model); err != nil {
 			errors.New("error")
+			return
 		}
 	}
 }
