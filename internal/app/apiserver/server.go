@@ -10,15 +10,17 @@ import (
 )
 
 type server struct {
-	config *Config
 	router *mux.Router
 }
 
-func newServer(config *Config) *server {
-	return &server{
-		config: config,
+func newServer() *server {
+	srv := &server{
 		router: mux.NewRouter(),
 	}
+
+	srv.configureRouter()
+
+	return srv
 }
 
 func (s *server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
